@@ -5,7 +5,9 @@
 @section('content')
 @php
     $authUser = auth()->user();
-    $profileRoute = $authUser->isAdmin() ? 'admin.profile' : 'customer.profile';
+    $profileRoute = $authUser->isAdmin()
+        ? 'admin.profile'
+        : ($authUser->isCustomer() ? 'customer.profile' : null);
 @endphp
 
 <div class="app-shell">
@@ -36,7 +38,7 @@
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
                     <li><h6 class="dropdown-header">{{ $authUser->email }}</h6></li>
-                    @if (Route::has($profileRoute))
+                    @if ($profileRoute && Route::has($profileRoute))
                         <li><a class="dropdown-item" href="{{ route($profileRoute) }}"><i class="bi bi-person me-2"></i>Profil</a></li>
                     @endif
                     <li><a class="dropdown-item" href="{{ route('landing') }}"><i class="bi bi-house-door me-2"></i>Beranda Situs</a></li>

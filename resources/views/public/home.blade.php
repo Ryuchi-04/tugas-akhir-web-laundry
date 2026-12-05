@@ -6,7 +6,7 @@
 {{-- ===== Hero ===== --}}
 <section class="hero">
     <div class="container">
-        <div class="row align-items-center g-5">
+        <div class="row align-items-center g-4 g-lg-5">
             <div class="col-lg-6">
                 <span class="pill mb-3"><i class="bi bi-stars me-1"></i> Laundry modern untuk keseharian Anda</span>
                 <h1 class="hero-title">Cucian bersih, wangi, dan tepat waktu — tanpa ribet.</h1>

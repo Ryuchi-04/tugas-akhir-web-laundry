@@ -9,7 +9,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Membatasi akses route berdasarkan role pengguna.
- * Pemakaian: ->middleware('role:admin') atau ->middleware('role:admin,customer')
+ * Pemakaian: ->middleware('role:admin'), ->middleware('role:customer'), atau ->middleware('role:kasir')
  */
 class RoleMiddleware
 {

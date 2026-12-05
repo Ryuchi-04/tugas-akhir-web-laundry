@@ -2,23 +2,30 @@
     $authUser = auth()->user();
 
     // [label, ikon, nama route, pola route aktif]
-    $menu = $authUser->isAdmin()
-        ? [
+    if ($authUser->isAdmin()) {
+        $menu = [
             ['Dashboard', 'bi-grid-1x2', 'admin.dashboard', 'admin.dashboard'],
             ['Pelanggan', 'bi-people', 'admin.customers.index', 'admin.customers.*'],
             ['Layanan', 'bi-basket', 'admin.services.index', 'admin.services.*'],
             ['Pesanan', 'bi-receipt', 'admin.orders.index', 'admin.orders.*'],
             ['Pembayaran', 'bi-credit-card', 'admin.payments.index', 'admin.payments.*'],
             ['Laporan', 'bi-bar-chart-line', 'admin.reports.index', 'admin.reports.*'],
+            ['Monitoring User', 'bi-person-lines-fill', 'admin.user-monitoring.index', 'admin.user-monitoring.*'],
             ['Profil', 'bi-person-gear', 'admin.profile', 'admin.profile*'],
-        ]
-        : [
+        ];
+    } elseif ($authUser->isCashier()) {
+        $menu = [
+            ['Dashboard', 'bi-grid-1x2', 'cashier.dashboard', 'cashier.dashboard'],
+        ];
+    } else {
+        $menu = [
             ['Dashboard', 'bi-grid-1x2', 'customer.dashboard', 'customer.dashboard'],
             ['Pesanan Saya', 'bi-bag', 'customer.orders.index', 'customer.orders.*'],
-            ['Riwayat Transaksi', 'bi-clock-history', 'customer.history', 'customer.history'],
+            ['Riwayat Transaksi', 'bi-clock-history', 'customer.transactions.index', 'customer.transactions.*'],
             ['Daftar Layanan', 'bi-basket', 'services', 'services'],
             ['Profil', 'bi-person-gear', 'customer.profile', 'customer.profile*'],
         ];
+    }
 @endphp
 
 <div class="sidebar-brand">
@@ -50,6 +57,6 @@
     <span class="avatar">{{ strtoupper(mb_substr($authUser->name, 0, 1)) }}</span>
     <div class="min-w-0">
         <div class="sidebar-user-name text-truncate">{{ $authUser->name }}</div>
-        <small class="text-white-50">{{ $authUser->isAdmin() ? 'Administrator' : 'Pelanggan' }}</small>
+        <small class="text-white-50">{{ $authUser->isAdmin() ? 'Administrator' : ($authUser->isCashier() ? 'Kasir' : 'Pelanggan') }}</small>
     </div>
 </div>

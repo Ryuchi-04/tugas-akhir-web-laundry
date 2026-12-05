@@ -41,11 +41,4 @@
     <p class="text-center text-muted mt-4 mb-0">
         Belum punya akun? <a href="{{ route('register') }}" class="fw-semibold link-washify">Daftar sebagai pelanggan</a>
     </p>
-
-    <div class="demo-box mt-4">
-        <div class="fw-semibold mb-1"><i class="bi bi-info-circle"></i> Akun demo</div>
-        <div>Admin: <code>admin@laundry.test</code></div>
-        <div>Pelanggan: <code>budi@laundry.test</code></div>
-        <div>Password: <code>password</code></div>
-    </div>
 @endsection

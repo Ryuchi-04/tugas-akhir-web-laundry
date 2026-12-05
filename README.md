@@ -64,3 +64,13 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Monitoring Pengguna
+
+Admin dapat membuka **Monitoring User** melalui sidebar atau route `/admin/user-monitoring`. Halaman ini menampilkan status aktivitas, alamat IP, browser/perangkat, statistik, dan riwayat login/logout. Role aplikasi adalah `admin`, `customer` (Pelanggan), dan `kasir` (Kasir).
+
+Jalankan `php artisan migrate` setelah mengambil perubahan. Pengguna dianggap online jika masih memiliki status login dan aktivitas tercatat dalam 5 menit terakhir; logout langsung mengubah status menjadi offline. Aktivitas diperbarui pada setiap request web terautentikasi, dan halaman monitoring diperbarui otomatis setiap 30 detik. Riwayat autentikasi menyimpan snapshot identitas agar tetap tersedia setelah akun dihapus.
+
+Role `kasir` memiliki dashboard terpisah di `/kasir/dashboard` dan tidak mendapat akses ke route Admin atau Pelanggan. Akun pengembangan Kasir dapat dibuat secara opt-in di lingkungan `local`/`testing` dengan mengisi `DEV_CASHIER_NAME`, `DEV_CASHIER_EMAIL`, dan `DEV_CASHIER_PASSWORD` (minimal 12 karakter), mengaktifkan `SEED_DEVELOPMENT_ACCOUNTS=true`, lalu menjalankan `php artisan db:seed --class=CashierSeeder`. Password disimpan dalam bentuk hash dan akun yang sudah ada tidak ditimpa.
+
+Jika password Admin tidak diketahui, jalankan `php artisan laundry:admin-reset-password <email-admin-yang-sudah-ada>`. Command meminta konfirmasi, menerima password baru secara tersembunyi, memvalidasi minimal 12 karakter dan konfirmasi ulang, lalu merotasi remember token. Command hanya mengubah akun dengan role `admin` yang sudah ada dan tidak membuat akun baru.

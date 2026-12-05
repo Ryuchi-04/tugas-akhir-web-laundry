@@ -30,6 +30,12 @@ class OrderSeeder extends Seeder
 
     public function run(): void
     {
+        if (! app()->environment(['local', 'testing']) || ! config('development_accounts.seed_orders')) {
+            $this->command?->info('Sample order seeding is disabled.');
+
+            return;
+        }
+
         mt_srand(2026);
 
         $admin = User::where('role', User::ROLE_ADMIN)->first();

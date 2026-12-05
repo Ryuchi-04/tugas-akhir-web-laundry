@@ -67,4 +67,9 @@ class Payment extends Model
     {
         return self::STATUS_BADGES[$this->payment_status] ?? 'secondary';
     }
+
+    public function getTransactionNumberAttribute(): string
+    {
+        return 'TRX-' . str_pad((string) $this->getKey(), 8, '0', STR_PAD_LEFT);
+    }
 }
